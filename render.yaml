@@ -1,0 +1,63 @@
+# Render Blueprint Specification — Personal Expense and Savings Management System
+# SQLite WAL + private receipts + database backups require:
+#   1. Paid Render plan (required by Render to attach a Persistent Disk)
+#   2. Persistent Disk mounted at /var/data
+#   3. Strictly 1 backend instance (numInstances: 1) and NO autoscaling
+#      (Application env vars alone cannot prevent horizontal scaling; keep scaling = 1 in Render Dashboard)
+#
+# NOTE: No Render service or disk has been provisioned yet. Set secrets (sync: false)
+# manually inside the Render Dashboard before triggering the first production deploy.
+
+services:
+  - type: web
+    name: personal-finance-manager-api
+    runtime: node
+    rootDir: server
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: pfm-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: REQUIRE_PERSISTENT_STORAGE
+        value: "true"
+      - key: DB_PATH
+        value: /var/data/personal_finance.db
+      - key: RECEIPTS_DIR
+        value: /var/data/receipts
+      - key: BACKUPS_DIR
+        value: /var/data/backups
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: ALLOW_CLOUDFLARE_QUICK_TUNNEL
+        value: "false"
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: SESSION_COOKIE_NAME
+        value: pfm.sid
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: SUPERADMIN_EMAIL
+        sync: false
+      - key: SUPERADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

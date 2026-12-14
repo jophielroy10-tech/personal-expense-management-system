@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Production & build outputs
+client/dist/
+dist/
+.vite/
+.wrangler/
+
+# Environment variables & Cloudflare local secrets (preserve .env.example templates)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# SQLite database files & runtime WAL/SHM/journal sidecars
+*.db
+*.db-*
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+server/database/*.db
+server/database/*.db-*
+server/database/*.db-journal
+server/database/*.db-wal
+server/database/*.db-shm
+
+# Private user uploads, backups & exports (preserve empty directory placeholders)
+server/storage/receipts/*
+!server/storage/receipts/.gitkeep
+server/storage/backups/*
+!server/storage/backups/.gitkeep
+server/storage/exports/*
+!server/storage/exports/.gitkeep
+
+# Test outputs, temporary files, logs & OS artifacts
+coverage/
+logs/
+tmp/
+*.tmp
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

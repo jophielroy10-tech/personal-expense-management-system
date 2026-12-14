@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="pfm-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#pfm-grad)" />
+  <rect x="8" y="12" width="24" height="17" rx="3" stroke="#ECFDF5" stroke-width="2" />
+  <path d="M8 17H32" stroke="#ECFDF5" stroke-width="2" />
+  <path d="M12.5 23.5L17 19.5L20.5 22.5L27.5 16" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
